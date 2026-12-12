@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security concern privately
+    url: https://github.com/gentianmevlani/guardefi-cli/security/policy
+    about: Read the private disclosure instructions before sharing details.
