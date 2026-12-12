@@ -1,0 +1,64 @@
+{
+  "versions": {
+    "node": "v22.23.2",
+    "forge": "forge Version: 1.7.1",
+    "cli": "0.2.3",
+    "openzeppelin": "4.9.6",
+    "solc": "0.8.20+commit.a1b79de6"
+  },
+  "fixtureSha256": "81ec773953bb215ae61d7e5a32623c4e2a31a387c398711e2263e13dfe7df950",
+  "lockSha256": "48adb415c343a82df95adc72aa5fd38954ba97abd9ec73486209f092952a9bfb",
+  "cases": [
+    {
+      "base": "Original",
+      "next": "Append",
+      "expected": [
+        "SHIP",
+        0,
+        []
+      ],
+      "actual": [
+        "SHIP",
+        0,
+        []
+      ],
+      "match": true
+    },
+    {
+      "base": "Original",
+      "next": "Reordered",
+      "expected": [
+        "NO_SHIP",
+        1,
+        [
+          "5",
+          "6"
+        ]
+      ],
+      "actual": [
+        "NO_SHIP",
+        1,
+        [
+          "5",
+          "6"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "base": "NoStorage",
+      "next": "StillNoStorage",
+      "expected": [
+        "REVIEW",
+        3,
+        []
+      ],
+      "actual": [
+        "REVIEW",
+        3,
+        []
+      ],
+      "match": true
+    }
+  ]
+}

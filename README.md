@@ -6,6 +6,12 @@
 
 This is GuardeFi’s official public repository for CLI documentation, release checksums, an independent checksum utility and issue tracking. The CLI itself ships through npm. This repository does not contain the full product source.
 
+## Help verify the results
+
+[Run the three-case evaluation](evaluation/) on a local machine or in your own GitHub fork. Compare the published CLI with Solidity compiler output and [report what you observe](https://github.com/gentianmevlani/guardefi-cli/issues/new?template=reproduction.md), including any failures. No wallet or RPC endpoint is needed.
+
+[Network scope for Ethereum and L2s](NETWORKS.md) · [Maintainer results](evaluation/maintainer-run.json) · [Public test runs](https://github.com/gentianmevlani/guardefi-cli/actions/workflows/evaluation.yml)
+
 ## Try a local review
 
 Use Node.js 22.12 or newer and [Foundry](https://getfoundry.sh/). Install [Halmos](https://github.com/a16z/halmos) for symbolic checks. Set `GUARDEFI_TELEMETRY=0` to opt out of [usage counts](https://guardefi.net/privacy.html).

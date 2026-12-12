@@ -3,3 +3,7 @@
 node_modules/
 .guardefi/
 .DS_Store
+
+/evaluation/out/
+/evaluation/cache/
+/evaluation/results/
