@@ -1,6 +1,6 @@
 # Reporting a security issue
 
-Email [owner@guardefi.net](mailto:owner@guardefi.net) privately. See [security.txt](https://guardefi.net/.well-known/security.txt) for the current contact.
+Email [support@guardefi.net](mailto:support@guardefi.net) privately. See [security.txt](https://guardefi.net/.well-known/security.txt) for the current contact.
 
 Include the affected version, expected and observed behavior, and a minimal reproduction using synthetic data in an isolated local project. Do not send private keys, credentials, proprietary contracts or unredacted logs. Keep sensitive details out of public issues and pull requests.
 

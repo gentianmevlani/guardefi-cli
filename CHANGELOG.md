@@ -2,6 +2,20 @@
 
 Selected public releases of [@guardefi/cli](https://www.npmjs.com/package/@guardefi/cli?activeTab=versions). Dates follow npm publication timestamps in UTC. The npm tarballs contain the CLI. GitHub archives contain the documentation and checksum utility.
 
+## [0.2.7](https://www.npmjs.com/package/@guardefi/cli/v/0.2.7) · 2026-12-14
+
+- Native Hardhat 2 & 3 project bridge (`guardefi hardhat`, `guardefi new --framework hardhat`).
+- Official zero-dependency, read-only MCP server (`guardefi mcp [serve|config]`, 12 tools, 3 resources, 3 prompts).
+- Wired live Anvil `fork-proof`, `safe-preflight`, `authority`, Hunter2 `triage`, branded offline HTML reports, and Pro GitHub PR review comments (`guardefi report --format pr-comment`).
+
+## [0.2.5](https://www.npmjs.com/package/@guardefi/cli/v/0.2.5) · 2026-12-13
+
+- Uses Halmos bundled Yices solver when Bitwuzla is not installed, preventing false `REVIEW` verdicts on machines without Bitwuzla.
+
+## [0.2.4](https://www.npmjs.com/package/@guardefi/cli/v/0.2.4) · 2026-12-13
+
+- Fixes `doctor --fix`, transaction receipt verification, and local ISLX/TypeScript checks in the published npm tarball.
+
 ## [0.2.3](https://www.npmjs.com/package/@guardefi/cli/v/0.2.3) · 2026-12-12
 
 - Validate policies and recheck local projects as files change with `policy` and `watch`.

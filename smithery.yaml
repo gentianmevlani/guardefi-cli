@@ -1,0 +1,25 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      rpcUrl:
+        type: string
+        title: RPC URL (Optional)
+        description: Optional Ethereum or L2 archive RPC URL for live proxy, Safe preflight, or Anvil fork-proof queries.
+      license:
+        type: string
+        title: GuardeFi License (Optional)
+        description: Optional GuardeFi Pro or Team license for live mainnet RPC commands. All local Foundry/Hardhat and offline checks require no key.
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: 'guardefi',
+      args: ['mcp'],
+      env: {
+        ...(config.rpcUrl ? { GUARDEFI_RPC_URL: config.rpcUrl } : {}),
+        ...(config.license ? { GUARDEFI_LICENSE: config.license } : {}),
+        GUARDEFI_TELEMETRY: '0'
+      }
+    })

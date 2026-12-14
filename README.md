@@ -1,52 +1,85 @@
-# GuardeFi CLI
+# GuardeFi CLI & MCP Server
 
-**Review Solidity upgrades before signing.** Compare storage layouts, check project-specific rules and share evidence with reviewers.
+**Review Solidity upgrades before signing.** Compare 32-byte storage layouts, run bounded Halmos symbolic checks on Foundry and Hardhat 2/3 projects, run live Anvil fork-proofs and Safe preflight audits, and expose 12 strictly read-only security tools to Claude Code, Cursor, Windsurf, and Antigravity over MCP.
 
-[Changelog](CHANGELOG.md) · [Report a bug](https://github.com/gentianmevlani/guardefi-cli/issues/new/choose) · [Website](https://guardefi.net/) · [npm package](https://www.npmjs.com/package/@guardefi/cli) · [Sample report](https://guardefi.net/sample-review.html) · [Recorded results](https://guardefi.net/dashboard.html) · [Security policy](SECURITY.md)
+[MCP Server Guide](MCP.md) · [Open-Source Harness](https://github.com/gentianmevlani/guardefi-harness) · [Changelog](CHANGELOG.md) · [Website](https://guardefi.net/) · [npm package](https://www.npmjs.com/package/@guardefi/cli) · [Releases & Checksums](https://guardefi.net/releases) · [Known limitations](https://guardefi.net/known-limitations.html) · [Security policy](SECURITY.md)
 
-This is GuardeFi’s official public repository for CLI documentation, release checksums, an independent checksum utility and issue tracking. The CLI itself ships through npm. This repository does not contain the full product source.
+This is GuardeFi's official public repository for CLI & MCP server documentation, registry manifests (`server.json`, `glama.json`, `smithery.yaml`), release checksums, an independent checksum verifier, and issue tracking. The CLI and zero-dependency MCP server ship together on npm as [`@guardefi/cli`](https://www.npmjs.com/package/@guardefi/cli).
 
-## Help verify the results
+## Official MCP Server (Claude Code, Cursor, Antigravity, Windsurf)
 
-[Run the three-case evaluation](evaluation/) on a local machine or in your own GitHub fork. Compare the published CLI with Solidity compiler output and [report what you observe](https://github.com/gentianmevlani/guardefi-cli/issues/new?template=reproduction.md), including any failures. No wallet or RPC endpoint is needed.
+Add GuardeFi's zero-dependency, strictly read-only Model Context Protocol server to `.mcp.json`, `.cursor/mcp.json`, or your client's MCP config:
 
-[Network scope for Ethereum and L2s](NETWORKS.md) · [Maintainer results](evaluation/maintainer-run.json) · [Public test runs](https://github.com/gentianmevlani/guardefi-cli/actions/workflows/evaluation.yml)
-
-## Try a local review
-
-Use Node.js 22.12 or newer and [Foundry](https://getfoundry.sh/). Install [Halmos](https://github.com/a16z/halmos) for symbolic checks. Set `GUARDEFI_TELEMETRY=0` to opt out of [usage counts](https://guardefi.net/privacy.html).
-
-```sh
-npx @guardefi/cli@0.2.3 doctor
-npx @guardefi/cli@0.2.3 new my-vault
-cd my-vault
-npx @guardefi/cli@0.2.3 storage . VaultV1 VaultV2
+```json
+{
+  "mcpServers": {
+    "guardefi": {
+      "command": "npx",
+      "args": ["-y", "@guardefi/cli", "mcp"]
+    }
+  }
+}
 ```
 
-The last command compares the original vault with its proposed upgrade. Inspect the layout changes alongside the assumptions in your project’s policy. A compatible layout alone cannot establish correct contract behavior.
+Or print your ready-to-paste client config and live tool inventory anytime:
+
+```sh
+npx -y @guardefi/cli mcp config --pretty
+```
+
+### Exposed MCP Tools (12 Strictly Read-Only Tools, 3 Resources, 3 Prompts)
+
+Every tool carries explicit `readOnlyHint: true` and `destructiveHint: false` annotations. GuardeFi holds zero private keys and never signs or broadcasts transactions.
+
+| Tool | What it checks |
+| --- | --- |
+| `guardefi_status` | Foundry or Hardhat workspace contracts, ISL policies, and inbox integrity |
+| `guardefi_doctor` | Forge, Cast, Anvil, Halmos, Solc, Z3, and project readiness diagnostics |
+| `guardefi_storage` | 32-byte storage slot packing & ERC-1967/ERC-7201 upgrade collision diffs |
+| `guardefi_check` | Storage diff + behavioral liveness diff + Halmos bounded ISL verification |
+| `guardefi_triage` | Hunter2 6-engine semantic diff ranking (`OBSERVED` prioritization only) |
+| `guardefi_upgrade` | Live ERC-1967 proxy upgrade verifier (exact solc recompile, initializers, storage) |
+| `guardefi_fork_proof` | Offline EIP-712 Safe tx hash or live pinned Anvil fork execution proof + re-init probes |
+| `guardefi_authority` | Protocol authority graph (timelocks, Safes, roles) & privilege escalation scan |
+| `guardefi_safe_preflight` | Safe multisig threshold, TransactionGuard, untrusted modules, and attester separation |
+| `guardefi_verify_standalone` | Offline Release Receipt & Safe Transaction Builder bundle verification |
+| `guardefi_hardhat_inspect` | Hardhat 2/3 config, custom `paths.sources`, artifacts, and `node_modules` remappings |
+| `guardefi_lock_verify` | Inspect, cryptographically verify, or diff ISL security lockfiles |
+
+See [MCP.md](MCP.md) for resources (`guardefi://capabilities`, `guardefi://epistemic-model`, `guardefi://workflows`) and guided prompts (`review-upgrade`, `audit-safe-proposal`, `verify-release-receipt`).
+
+## Try a Local Review in 15 Seconds (Foundry or Hardhat 2/3)
+
+Requires Node.js 22.12+ and [Foundry](https://getfoundry.sh/) (plus [Halmos](https://github.com/a16z/halmos) for symbolic checks). Set `GUARDEFI_TELEMETRY=0` to opt out of anonymous [usage counts](https://guardefi.net/privacy.html).
+
+```sh
+npm install -g @guardefi/cli
+guardefi new my-vault --framework hardhat   # or foundry
+cd my-vault
+guardefi storage . VaultV1 VaultV2
+guardefi check . VaultV2Backdoor VaultV1 --isl policies/vault.isl
+```
 
 | Exit | Result | Next step |
 | --- | --- | --- |
-| 0 | SHIP | Review which checks ran and what they covered. |
-| 1 | NO_SHIP | Investigate the failed check before proceeding. |
+| 0 | `SHIP` | Review which checks ran and what they covered. |
+| 1 | `NO_SHIP` | Investigate the failed check and decoded counterexample before proceeding. |
 | 2 | Error | Fix the input or environment and rerun. |
-| 3 | REVIEW | Resolve missing evidence or unsupported behavior. |
+| 3 | `REVIEW` | Resolve missing evidence or unsupported behavior. |
 
-A verdict cannot authorize a transaction or replace an independent audit. The [benchmark explorer](https://guardefi.net/dashboard.html?outcome=false-ship#cases) includes a defective case that received SHIP. Read the [known limitations](https://guardefi.net/known-limitations.html) before using results in a release process.
+A verdict never replaces an independent audit, and `OBSERVED`/`BOUNDED` checks never authorize `SHIP` alone. Read the [known limitations](https://guardefi.net/known-limitations.html) and reproduce our benchmarks in the [open-source verification harness](https://github.com/gentianmevlani/guardefi-harness).
 
-## Check the npm archive
-
-From a clone of this repository, download the archive without running package scripts. The verifier uses only Node.js built-ins.
+## Check the npm Archive
 
 ```sh
-npm pack @guardefi/cli@0.2.3 --ignore-scripts
-node verify.mjs guardefi-cli-0.2.3.tgz
+npm pack @guardefi/cli@0.2.7 --ignore-scripts
+node verify.mjs guardefi-cli-0.2.7.tgz
 ```
 
-Compare the digest with [guardefi.net/releases](https://guardefi.net/releases). A match confirms identical bytes for the listed checksum. Publisher identity and build provenance require separate evidence.
+Compare the digest against [releases/SHA256SUMS](releases/SHA256SUMS) and [guardefi.net/releases](https://guardefi.net/releases).
 
-## Feedback
+## Feedback & Support
 
-Use [GitHub Issues](https://github.com/gentianmevlani/guardefi-cli/issues) for public questions, documentation fixes and reproducible bugs. Report suspected vulnerabilities [privately](SECURITY.md).
+Use [GitHub Issues](https://github.com/gentianmevlani/guardefi-cli/issues) for public questions and reproducible bugs, or contact `support@guardefi.net`. Report suspected security vulnerabilities [privately](SECURITY.md).
 
 Run `node --test` to test the checksum utility. Repository materials are licensed under [Apache-2.0](LICENSE).
