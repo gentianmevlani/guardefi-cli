@@ -12,6 +12,8 @@
   <a href="https://www.producthunt.com/products/guardefi/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-guardefi"><img src="https://img.shields.io/badge/Product_Hunt-Review-da552f?style=for-the-badge&labelColor=07100f&logo=producthunt&logoColor=ffffff" alt="Product Hunt" /></a>
 </p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gentianmevlani-guardefi-cli-0d8fef00/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gentianmevlani-guardefi-cli-0d8fef00)
+
 <p align="center">
   <a href="#try-a-local-review-in-15-seconds"><b>15s Quickstart</b></a> &nbsp;·&nbsp;
   <a href="#official-mcp-server-claude-code-cursor-antigravity-windsurf"><b>MCP Server</b></a> &nbsp;·&nbsp;
